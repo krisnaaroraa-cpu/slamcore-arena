@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SLAMCORE ARENA — Pick your view</title>
+<meta name="description" content="An immersive 3D seat picker for a fictional basketball arena. Choose your section, row and seat inside a live model of the bowl." />
+<meta name="theme-color" content="#04060b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23070d17%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%234fe3ff%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="fonts/fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grade" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-mark">SLAMCORE<span>ARENA</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-txt">Building the bowl</div>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#s1">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">SLAMCORE</span>
+    <span class="brand-sub">ARENA</span>
+  </a>
+  <nav class="nav">
+    <a href="#s3">Seat map</a>
+    <a href="#s5">How it works</a>
+    <a href="#s6">Tickets</a>
+  </nav>
+  <a class="btn btn-sm" href="#s3">Pick a seat</a>
+</header>
+
+<div class="rail" aria-hidden="true">
+  <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+  <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</div>
+
+<main>
+  <!-- 1 HERO -->
+  <section class="stage hero" id="s1" data-stage="0">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> SAT 31 DEC · 19:30 · NORTHGATE</div>
+        <h1>The view<br />is the<br /><em>ticket.</em></h1>
+        <p class="lede">Pick the exact seat you will sit in. Walk the bowl in 3D, check the sightline from section 104 row 7, and hold it for eight minutes — before you pay a cent.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#s3">Pick your view</a>
+          <a class="btn btn-ghost" href="#s2">Enter the bowl <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">Scroll to move the camera through the arena.</p>
+        <dl class="facts">
+          <div><dt>Event</dt><dd>VOLT <span>vs</span> HARBOR KINGS</dd></div>
+          <div><dt>Doors</dt><dd>18:30</dd></div>
+          <div><dt>From</dt><dd>$38</dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero-card">
+        <div class="stub">
+          <div class="stub-head">
+            <span class="stub-tag">Admit one</span>
+            <span class="stub-num">Nº 000418</span>
+          </div>
+          <div class="stub-title">YEAR END<br />SLAM</div>
+          <div class="stub-rows">
+            <div><span>Section</span><b>104</b></div>
+            <div><span>Row</span><b>07</b></div>
+            <div><span>Seat</span><b>12</b></div>
+          </div>
+          <div class="stub-foot">
+            <span>SLAMCORE ARENA · NORTHGATE</span>
+            <span>19:30</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2 REVEAL -->
+  <section class="stage reveal" id="s2" data-stage="1">
+    <div class="reveal-copy">
+      <span class="kicker">01 — The bowl</span>
+      <h2>Fourteen rows up,<br />the whole floor<br />is still yours.</h2>
+      <p>Sightlines are checked from every section before a single seat goes on sale. No pillar in the way, no corner you cannot see the rim from.</p>
+      <div class="chips">
+        <span>18,400 seats</span><span>360° bowl</span><span>No obstructed view</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PICKER -->
+  <section class="stage picker" id="s3" data-stage="2">
+    <div class="picker-grid">
+      <div class="panel map-panel">
+        <div class="panel-head">
+          <span class="kicker">02 — Seat map</span>
+          <span class="live-tag"><span class="pulse"></span> LIVE</span>
+        </div>
+        <svg id="seatmap" viewBox="-72 -26 544 452" aria-label="Arena seat map"></svg>
+        <div class="map-foot">
+          <span id="map-hint">Tap a section</span>
+          <span class="legend"><i class="lg-lower"></i>Lower <i class="lg-upper"></i>Upper</span>
+        </div>
+      </div>
+
+      <div class="panel pick-panel">
+        <span class="kicker">Your selection</span>
+        <div class="pick-line">
+          <div class="pick-cell"><span>Section</span><b id="pick-section">104</b></div>
+          <div class="pick-cell"><span>Row</span><b id="pick-row">06</b></div>
+          <div class="pick-cell"><span>Seat</span><b id="pick-seat">12</b></div>
+          <div class="pick-cell price"><span>Each</span><b id="pick-price">$153</b></div>
+        </div>
+
+        <label class="slider">
+          <span>Row <em id="row-label">06</em></span>
+          <input id="row-range" type="range" min="1" max="12" value="6" />
+        </label>
+        <label class="slider">
+          <span>Seat <em id="seat-label">12</em></span>
+          <input id="seat-range" type="range" min="1" max="24" value="12" />
+        </label>
+
+        <div class="hold-row">
+          <button class="btn" id="hold-btn">Hold this seat</button>
+          <span id="hold-state">Not held</span>
+        </div>
+        <p class="fine">The camera marks the exact seat in the bowl. Holds last 8 minutes, then the seat returns to the pool.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 COURTSIDE -->
+  <section class="stage courtside" id="s4" data-stage="3">
+    <div class="courtside-copy">
+      <span class="kicker">03 — Floor level</span>
+      <h2>Row one is<br />not the only<br />front row.</h2>
+      <p>Courtside hears the sneakers. Section 104 sees the whole play develop — and costs a third as much.</p>
+    </div>
+  </section>
+
+  <!-- 5 HOW IT WORKS -->
+  <section class="stage how" id="s5" data-stage="4">
+    <div class="how-ghost" aria-hidden="true">
+      <div class="ghost-brand">SLAMCORE</div>
+      <div class="ghost-row">
+        <span class="ghost-team">VOLT</span><span class="ghost-num">88</span>
+        <span class="ghost-team">HARBOR KINGS</span><span class="ghost-num">84</span>
+      </div>
+      <div class="ghost-clock">04 · 02:14 · Q4</div>
+    </div>
+    <div class="how-head">
+      <span class="kicker">04 — How it works</span>
+      <h2>Three steps,<br />no queue.</h2>
+    </div>
+    <div class="how-grid">
+      <article class="panel step">
+        <span class="step-n">01</span>
+        <h3>Choose the night</h3>
+        <p>Every home game, the away fixtures and the season pass, in one schedule. Prices update live.</p>
+        <div class="step-line"></div>
+        <div class="step-meta">3 events this month</div>
+      </article>
+      <article class="panel step">
+        <span class="step-n">02</span>
+        <h3>Pick your seat in 3D</h3>
+        <p>Walk the bowl, check the sightline, then hold the exact seat for eight minutes while you decide.</p>
+        <div class="step-line"></div>
+        <div class="step-meta">Section · row · seat</div>
+      </article>
+      <article class="panel step">
+        <span class="step-n">03</span>
+        <h3>Walk in with your phone</h3>
+        <p>Your pass lives in the app. It scans at the gate, finds your section and upgrades to courtside if a seat opens.</p>
+        <div class="step-line"></div>
+        <div class="step-meta">No printing, no queue</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6 TICKET ART -->
+  <section class="stage ticket-stage" id="s6" data-stage="5">
+    <div class="ticket-copy">
+      <span class="kicker">05 — The pass</span>
+      <h2>From paper<br />to pass.</h2>
+      <p>The same seat, twenty years apart. Tap either card.</p>
+    </div>
+    <div class="ticket-pair">
+      <div class="flip" role="button" tabindex="0" aria-label="Flip the 2004 paper ticket">
+        <div class="flip-inner">
+          <div class="ticket old face">
+            <div class="old-top">SLAMCORE ARENA · GATE C</div>
+            <div class="old-title">ADMIT ONE</div>
+            <div class="old-mid">
+              <div><span>SEC</span><b id="old-sec">104</b></div>
+              <div><span>ROW</span><b>07</b></div>
+              <div><span>SEAT</span><b>12</b></div>
+            </div>
+            <div class="old-foot">SAT 31 DEC · 19:30 · NO REFUNDS</div>
+            <canvas class="barcode" width="300" height="56"></canvas>
+            <span class="stamp">2004</span>
+          </div>
+          <div class="ticket old back">
+            <p>Paper stub, torn at the gate, kept in a drawer.</p>
+            <span class="tiny">Flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-label="Flip the 2026 digital pass">
+        <div class="flip-inner">
+          <div class="ticket new face" id="ticket-card">
+            <div class="new-glow"></div>
+            <div class="new-top">
+              <span>SLAMCORE PASS</span>
+              <span id="ticket-status">TAP TO HOLD</span>
+            </div>
+            <div class="new-title">YEAR END<br />SLAM</div>
+            <div class="new-mid">
+              <div><span>SEC</span><b id="ticket-sec">104</b></div>
+              <div><span>ROW</span><b id="ticket-row">07</b></div>
+              <div><span>SEAT</span><b id="ticket-seat">12</b></div>
+            </div>
+            <div class="new-foot">
+              <div class="qr" aria-hidden="true"></div>
+              <div>
+                <b>VOLT vs HARBOR KINGS</b>
+                <span>SAT 31 DEC · 19:30 · GATE C</span>
+              </div>
+            </div>
+          </div>
+          <div class="ticket new back">
+            <p>One pass, in your phone, live until the final buzzer.</p>
+            <span class="tiny">Flip back</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 CLOSE -->
+  <section class="stage close" id="s7" data-stage="6">
+    <div class="close-copy">
+      <span class="kicker">06 — Doors open 18:30</span>
+      <h2>One night.<br />One bowl.<br /><em>Your seat.</em></h2>
+      <p id="cta-label">Section 104 · row 6 · seat 12 is still open.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#s3">Hold your seat</a>
+        <a class="btn btn-ghost" href="#s1">Back to the top</a>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="foot-brand">SLAMCORE ARENA<span>Northgate · est. 2004</span></div>
+      <p class="concept"><b>Concept site.</b> SLAMCORE ARENA and the Northgate Volt are invented. This is a design and build demo, not a client project, and no real tickets are sold here.</p>
+      <div class="foot-meta">
+        <span>Built with Three.js</span><span>Seat map · 3D bowl · scroll camera</span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script src="bundle.js"></script>
+</body>
+</html>
