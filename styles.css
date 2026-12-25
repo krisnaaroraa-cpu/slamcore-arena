@@ -646,7 +646,7 @@ input[type='range']::-moz-range-thumb {
   gap: clamp(12px, 1.6vw, 20px);
   max-width: 1180px;
 }
-.step { position: relative; min-height: 250px; display: flex; flex-direction: column; }
+.step { position: relative; min-height: 320px; display: flex; flex-direction: column; }
 .step-n {
   font-family: var(--mono);
   font-size: 10px;
@@ -654,7 +654,8 @@ input[type='range']::-moz-range-thumb {
   color: var(--cyan);
   margin-bottom: 26px;
 }
-.step p { color: #a9c4dc; font-size: 13.5px; line-height: 1.6; }
+.step h3 { font-size: 1.3rem; margin: 0 0 12px; letter-spacing: 0.005em; }
+.step p { color: #b3cbe0; font-size: 17px; line-height: 1.5; max-width: 32ch; }
 .step-line {
   height: 1px;
   margin: 22px 0 14px;
@@ -859,6 +860,9 @@ input[type='range']::-moz-range-thumb {
 @media (max-width: 820px) {
   body { font-size: 15px; }
   .how-ghost { width: 78vw; right: -6px; top: 58px; opacity: 0.72; }
+  .step { min-height: 0; }
+  .step h3 { font-size: 1.2rem; }
+  .step p { font-size: 15.5px; max-width: none; }
   .ghost-row { flex-wrap: nowrap; gap: 7px; }
   .ghost-team { white-space: nowrap; font-size: 9px; letter-spacing: 0.14em; }
   .nav { display: none; }
