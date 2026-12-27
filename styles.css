@@ -126,7 +126,20 @@ body {
   align-items: center;
   gap: 28px;
   padding: 18px var(--pad);
-  background: linear-gradient(180deg, rgba(4, 6, 11, 0.9), rgba(4, 6, 11, 0));
+  background: linear-gradient(180deg, rgba(4, 6, 11, 0.97) 0%, rgba(4, 6, 11, 0.86) 62%, rgba(4, 6, 11, 0) 100%);
+}
+/* frosted blur so scrolling cards cannot bleed into the nav text; masked so the
+   blur fades out with the gradient instead of ending on a hard line */
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
 }
 .brand {
   display: flex;
