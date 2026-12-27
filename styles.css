@@ -48,7 +48,7 @@ body {
   background:
     linear-gradient(96deg, rgba(2, 4, 8, 0.62) 0%, rgba(2, 4, 8, 0.34) 26%, rgba(2, 4, 8, 0) 52%),
     radial-gradient(120% 90% at 50% 45%, transparent 38%, rgba(2, 4, 8, 0.55) 100%),
-    linear-gradient(180deg, rgba(2, 4, 8, 0.72) 0%, transparent 22%, transparent 74%, rgba(2, 4, 8, 0.85) 100%);
+    linear-gradient(180deg, rgba(2, 4, 8, 0.72) 0%, transparent 22%, transparent 74%, rgba(2, 4, 8, 0.72) 100%);
 }
 
 .grain {
@@ -825,7 +825,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* ---------- close ---------- */
-.close { display: block; padding-top: clamp(100px, 16vh, 180px); }
+.close { padding-top: clamp(100px, 16vh, 180px); }
 .close-copy { width: 100%; margin: 0 0 clamp(40px, 8vh, 90px); }
 .close-copy em { color: var(--cyan); font-style: normal; }
 .foot {
@@ -833,31 +833,37 @@ input[type='range']::-moz-range-thumb {
   grid-template-columns: 1fr 1.4fr 1fr;
   gap: 24px;
   align-items: start;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-  font-size: 11.5px;
-  color: var(--dim);
+  background: rgba(5, 9, 16, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid rgba(126, 198, 255, 0.18);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  padding: 22px 24px 26px;
+  font-size: 12.5px;
+  color: #c3d4e4;
 }
-.foot-brand { font-family: var(--display); font-size: 16px; letter-spacing: 0.04em; color: var(--ink); }
+.foot-brand { font-family: var(--display); font-size: 17px; letter-spacing: 0.04em; color: var(--ink); }
 .foot-brand span {
   display: block;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 9.5px;
   letter-spacing: 0.24em;
-  color: var(--dim);
+  color: #a9bccf;
   margin-top: 6px;
 }
 .concept { max-width: 46ch; line-height: 1.6; }
-.concept b { color: #a9c4dc; }
+.concept b { color: var(--ink); }
 .foot-meta {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-align: right;
+  color: #bccfe2;
 }
 
 /* ---------- responsive ---------- */
@@ -883,7 +889,7 @@ input[type='range']::-moz-range-thumb {
   .dot.on { height: 14px; }
   .stage { padding: 84px 18px 46px; min-height: 100svh; align-items: flex-end; }
   .grade { background:
-    linear-gradient(180deg, rgba(2, 4, 8, 0.34) 0%, rgba(2, 4, 8, 0) 15%, rgba(2, 4, 8, 0.10) 34%, rgba(2, 4, 8, 0.72) 52%, rgba(2, 4, 8, 0.93) 74%, rgba(2, 4, 8, 0.97) 100%); }
+    linear-gradient(180deg, rgba(2, 4, 8, 0.34) 0%, rgba(2, 4, 8, 0) 15%, rgba(2, 4, 8, 0.10) 34%, rgba(2, 4, 8, 0.42) 55%, rgba(2, 4, 8, 0.52) 78%, rgba(2, 4, 8, 0.55) 100%); }
   h1 { font-size: clamp(2.9rem, 13vw, 4.4rem); }
   h2 { font-size: clamp(2rem, 8.4vw, 3rem); }
   .lede { font-size: 14px; }
@@ -898,7 +904,7 @@ input[type='range']::-moz-range-thumb {
   .step-n { margin-bottom: 14px; }
   .ticket-pair { grid-template-columns: 1fr; }
   .flip-inner { min-height: 280px; }
-  .foot { grid-template-columns: 1fr; gap: 18px; }
+  .foot { grid-template-columns: 1fr; gap: 14px; padding: 16px 18px 20px; font-size: 12.5px; }
   .stub { padding: 18px; }
   .stub-foot { margin-top: 34px; }
   #seatmap { max-width: 272px; max-height: 226px; margin-left: auto; margin-right: auto; display: block; }
@@ -919,6 +925,9 @@ input[type='range']::-moz-range-thumb {
   .hero-actions .btn { padding: 12px 18px; font-size: 12.5px; }
   .eyebrow { font-size: 9px; letter-spacing: 0.2em; }
 }
+
+/* the footer is the last thing on the page: no empty stage below it */
+.close { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
