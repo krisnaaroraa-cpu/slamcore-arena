@@ -8,7 +8,7 @@ Live: https://krisnaaroraa-cpu.github.io/slamcore-arena/
 
 ## What it does
 
-- **The bowl.** One WebGL canvas, built and lit in code: court, stands, hoardings, crowd lighting. Scrolling moves the camera through the room rather than jumping between sections.
+- **The bowl.** One WebGL canvas, built in code: the court and its markings, the stands around it, the rim, and the lighting that picks them out (spot, point and area lights, with shadows). Scrolling moves the camera through the room rather than jumping between sections.
 - **Seat map.** Section, row and seat, with the camera marking the exact seat you picked, so the view on screen is the view from that seat.
 - **The hold.** "Hold this seat" starts an eight-minute countdown on the selected seat. It lives in memory for the length of the visit; reload the page and the seat goes back to the pool.
 - **The pass.** The last stage draws a barcode pass on a canvas, the way a phone ticket would look at the gate.
